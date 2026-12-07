@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUBBERLINE: 8 tracks x 6 cars x 9-car field, the track remembers every lap</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js"
+  }
+}
+</script>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="RUBBERLINE: 3D circuit racer where rubber builds grip on the racing line and marbles form off-line"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="banner-headline" role="status">THE LINE IS BUILT: +14% GRIP</div>
+  <div id="start-lights" class="hidden" aria-label="Start lights">
+    <div class="light-lamp"></div>
+    <div class="light-lamp"></div>
+    <div class="light-lamp"></div>
+    <div class="light-lamp"></div>
+    <div class="light-lamp"></div>
+  </div>
+  <div id="jump-banner" class="hidden">JUMP START · SPEED PENALTY</div>
+  <div id="timing-tower" aria-label="Live race standings"></div>
+  <canvas id="minimap" width="144" height="144" aria-label="Circuit minimap"></canvas>
+  <div id="drift-readout" class="hidden">SLIDE 0 deg</div>
+  <div id="lap">LAP 1/5</div>
+  <div id="speed"><span id="speed-val">0</span><span class="speed-unit">KM/H</span></div>
+  <div id="cover-callouts" class="hidden" aria-hidden="true">
+    <svg id="cover-pointers" viewBox="0 0 1280 720" preserveAspectRatio="none"></svg>
+    <div id="cover-callout-dust" class="cover-callout is-dust">OFF LINE: DUST -14%</div>
+    <div id="cover-callout-line" class="cover-callout is-line">ON THE LINE: +16% GRIP</div>
+  </div>
+</div>
+
+<div id="memory-screen" class="screen hidden">
+  <div id="memory-hero-stage">
+    <svg id="memory-pointers" viewBox="0 0 1280 410" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div id="memory-callout">OVERTAKE HERE: -28% GRIP</div>
+    <div id="memory-line-callout">+16% GRIP LINE</div>
+    <div id="memory-header">THE TRACK REMEMBERS · RUBBER EVOLUTION</div>
+  </div>
+  <div id="memory-panels">
+    <div class="memory-panel" data-lap="1">
+      <div class="panel-head">
+        <div class="panel-label">LAP 1</div>
+        <div class="panel-grip is-l1">+0% GRIP</div>
+      </div>
+      <div class="panel-view">
+        <canvas class="panel-canvas" width="410" height="248"></canvas>
+        <svg class="panel-arrow" viewBox="0 0 410 248" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <div class="memory-panel" data-lap="3">
+      <div class="panel-head">
+        <div class="panel-label">LAP 3</div>
+        <div class="panel-grip is-l3">+9% GRIP</div>
+      </div>
+      <div class="panel-view">
+        <canvas class="panel-canvas" width="410" height="248"></canvas>
+        <svg class="panel-arrow" viewBox="0 0 410 248" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <div class="memory-panel" data-lap="5">
+      <div class="panel-head">
+        <div class="panel-label">LAP 5</div>
+        <div class="panel-grip is-l5">+16% GRIP</div>
+      </div>
+      <div class="panel-view">
+        <canvas class="panel-canvas" width="410" height="248"></canvas>
+        <svg class="panel-arrow" viewBox="0 0 410 248" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="atlas-screen" class="screen hidden">
+  <div class="atlas-top">
+    <div class="atlas-titles">
+      <div id="atlas-headline">8 TRACKS x 6 CARS</div>
+      <div class="atlas-sub">RUBBERLINE · 9-CAR FIELD · 5 LAPS · THE TRACK REMEMBERS EVERY LAP</div>
+    </div>
+    <button id="btn-start-race" type="button">START RACE</button>
+  </div>
+  <div class="atlas-section-label">CIRCUITS (SELECT TRACK)</div>
+  <div id="atlas-tracks"></div>
+  <div class="atlas-section-label">CARS (GRIP &amp; RUBBER PROFILE)</div>
+  <div id="atlas-cars"></div>
+</div>
+
+<div id="finish-screen" class="screen hidden">
+  <div id="finish-photo-frame">
+    <div id="finish-banner">WON BY 0.04 s</div>
+    <div class="photo-tag">● REPLAY · PHOTO FINISH</div>
+    <div class="photo-line-marker" aria-hidden="true"></div>
+    <div id="photo-gap-strip">YOU VS KOW · +0.04 s</div>
+  </div>
+  <div class="finish-strip-dock">
+    <div id="finish-rows"></div>
+    <div id="finish-feats"></div>
+  </div>
+  <div id="finish-actions">
+    <button id="btn-race-again" type="button">RACE AGAIN</button>
+    <button id="btn-back-atlas" type="button">TRACKS &amp; CARS</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
