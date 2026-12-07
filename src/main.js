@@ -22,7 +22,7 @@ import { Minimap } from './minimap.js';
 import { AudioEngine } from './audio-engine.js';
 import { AtlasScreen } from './atlas-screen.js';
 import { ResultsBoard } from './results-board.js';
-import { ACTION_CONFIRM, ACTION_MENU, ACTION_RESTART, createInput } from './input.js';
+import { ACTION_CONFIRM, ACTION_MENU, ACTION_RESTART, createInput, isTouchDevice } from './input.js';
 import { runShotMode } from './shots.js';
 import { runGarageShot } from './garage-shot.js';
 import { publishBoostMetrics } from './boost-metrics.js';
@@ -65,7 +65,8 @@ const renderer = new THREE.WebGLRenderer({
   preserveDrawingBuffer: Boolean(shotParam),
 });
 renderer.shadowMap.enabled = false;
-renderer.setPixelRatio(shotParam ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+const isCoarsePointer = (() => { try { return window.matchMedia('(pointer: coarse)').matches; } catch (_) { return false; } })();
+renderer.setPixelRatio(shotParam ? 1 : Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1.25 : 1.5));
 renderer.setSize(window.innerWidth, window.innerHeight, false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.16;
@@ -83,6 +84,7 @@ const minimap = new Minimap();
 const startLights = new StartLightsHud();
 const audio = new AudioEngine();
 const input = createInput();
+const touchDevice = isTouchDevice();
 
 let circuitGroup = null;
 let carGroup = null;
@@ -390,6 +392,7 @@ if (shotParam && shotParam !== 'garage') {
     const dt = Math.min(0.10, (now - lastTime) / 1000);
     lastTime = now;
 
+    input.setTouchVisible(touchDevice && mode === 'race');
     const actions = input.takeActions();
     if (mode === 'atlas' && (actions & ACTION_CONFIRM)) {
       startRace(atlasScreen.selectedTrack, atlasScreen.selectedCar);
@@ -397,7 +400,7 @@ if (shotParam && shotParam !== 'garage') {
       if (actions & ACTION_RESTART) startRace(activeTrackIdx, activeCarIdx);
       else if (actions & ACTION_MENU) openAtlas();
     } else if (mode === 'finish') {
-      if (actions & ACTION_CONFIRM) startRace(activeTrackIdx, activeCarIdx);
+      if (actions & (ACTION_RESTART | ACTION_CONFIRM)) startRace(activeTrackIdx, activeCarIdx);
       else if (actions & ACTION_MENU) openAtlas();
     }
 
